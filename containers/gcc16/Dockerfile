@@ -13,7 +13,8 @@ RUN dnf -y upgrade && \
     rm R-*.rpm
 
 # Extra system packages that pak does not know about
-RUN dnf install -y flexiblas gawk patch && \
+# openblas-threads is needed for binary packages linking to LAPACK, built on vanilla Fedora
+RUN dnf install -y flexiblas gawk patch openblas-threads && \
     dnf install -y https://rpms.r-pkg.org/fedora-44/jags-5.0.2-1.$(arch).rpm
 
 # ------------------------------------------------------------------------------------
