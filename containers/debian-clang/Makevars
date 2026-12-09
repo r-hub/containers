@@ -26,4 +26,5 @@ CXX23FLAGS=-O3 -Wall -pedantic -frtti -Wp,-D_FORTIFY_SOURCE=3
 
 FC=flang-new-23
 FFLAGS=-O2 -pedantic
-FLIBS=-L/usr/lib/llvm-23/lib -lFortranDecimal -lm
+FCFLAGS=-O2 -pedantic
+FLIBS:=-L/usr/lib/llvm-23/lib -lFortranDecimal $(shell $(FC) -print-file-name=libflang_rt.runtime.a) -lm
